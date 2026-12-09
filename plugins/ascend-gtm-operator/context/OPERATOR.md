@@ -36,8 +36,7 @@ scope from Rule 2. Connection routing and memory-scope routing are separate conc
 both right independently.
 
 Read live client data (Google Ads, GA4, HubSpot, Salesforce, etc.) through Ascend GTM V2:
-Nango's hosted MCP at `https://mcp.nango.dev/mcp` (server `nango-management`; `proxy_request`
-calls the client's API through that client's connection). One client-owned connection per
+Nango's hosted MCP at `https://mcp.nango.dev/mcp` (server `nango-management`, shown as "Nango" in sign-in clients; `proxy_request` where the client has it (key clients such as Claude Code and Cursor), otherwise `tools_call` with the `api-passthrough` tool (sign-in clients such as Cowork, Claude.ai, Codex); either calls the client's API through that client's connection). One client-owned connection per
 client, never reused across clients. Raw client data stays in code; only a digest goes to the
 model. Never ask Mishaal for a raw API key; credentials live in Nango and 1Password (vault
 "Agent Keys").

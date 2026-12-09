@@ -13,8 +13,7 @@ Summary of the non-negotiables:
 2. **Search memZERO memory before asking Mishaal for context; save corrections and
    decisions back to it.** Applies to reads and writes alike: named-client or
    Ascend-company/platform work uses `tenant:<slug>` (incl. `tenant:ascend`), never `mishaal`.
-3. **Client API work goes through Ascend GTM V2** (Nango MCP `nango-management`,
-   `proxy_request`), one client-owned connection per client, raw data stays in code and
+3. **Client API work goes through Ascend GTM V2** (the Nango connector: `proxy_request` where the client has it (key clients such as Claude Code and Cursor), otherwise `tools_call` with the `api-passthrough` tool (sign-in clients such as Cowork, Claude.ai, Codex)), one client-owned connection per client, raw data stays in code and
    only a digest goes to the model. The old gateway (`api_proxy`, `*_digest`,
    `propose_write`) is retired; server-side mutations use the VPS ops-executor approval gate.
 4. **Repository changes use a feature branch and PR/CI** — never commit or push directly to main; verify the current surface can safely do the work.

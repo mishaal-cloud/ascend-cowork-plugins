@@ -21,14 +21,14 @@ label is a hypothesis, not a finding.
    server `nango-management`) **before pulling any data**. If a source is degraded, report "data
    unavailable" for it. Never estimate to fill the gap.
 
-**Calling convention:** read through Ascend GTM V2 (`proxy_request` on `nango-management`) with
+**Calling convention:** read through Ascend GTM V2 (`proxy_request` where the client has it (key clients such as Claude Code and Cursor), otherwise `tools_call` with the `api-passthrough` tool (sign-in clients such as Cowork, Claude.ai, Codex)) with
 the named client's own connection, one connection per client, never reused across clients. The
 old gateway tools (`*_digest`, `api_proxy`, `connection_health`, `propose_write`) were retired
 2026-12-07 (ADR-284); reduce raw rows to a digest in code, and hand the model only the digest.
 
 ## Data sources (pull only what the task needs)
 
-| Source | Route (via `proxy_request`) | Key output |
+| Source | Route (via Ascend GTM V2) | Key output |
 |---|---|---|
 | Google Ads | Google Ads API, digest computed in code | spend, CPC, CTR, conv, CAC, ROAS, spendSharePct |
 | GA4 | GA4 Data API, digest computed in code | sessions, conversions, channel mix, engagementRate |
