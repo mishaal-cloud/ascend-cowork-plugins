@@ -10,7 +10,7 @@ RevOps, PE-backed portfolio companies. First client: the former client (former-c
 ## Rule 1 — Check your tools before declaring anything unavailable
 Before saying "I don't have access to X" or "connect X first": enumerate your available
 connectors and try the relevant one. GitHub, Gmail, Calendar, Slack, Vercel, Apollo,
-QuickBooks, Cloudflare, the Ascend GTM Platform gateway, and memZERO memory are typically
+QuickBooks, Cloudflare, Ascend GTM V2 (the Nango MCP), and memZERO memory are typically
 already connected. A capability is "missing" only after you have checked.
 
 ## Rule 2 — Memory protocol (memZERO connector)
@@ -30,16 +30,22 @@ Cross-session, cross-surface memory is the self-hosted memZERO server (shared wi
 - **On write:** on corrections, preferences, decisions, or completed complex tasks, save to the
   scope selected above — never collapse Ascend-company work into `mishaal` by default.
 
-## Rule 3 — The Ascend GTM Platform gateway
-When a task names a client, use that client's gateway connections — not just its memory
+## Rule 3 — Ascend GTM V2 (Nango) for client APIs
+When a task names a client, use that client's own Nango connection — not just its memory
 scope from Rule 2. Connection routing and memory-scope routing are separate concerns; get
 both right independently.
 
-The "Ascend GTM Platform" connector is the operations hub: `api_proxy` / `nango_proxy` reach
-client APIs (Google Ads, GA4, HubSpot, Salesforce, etc.) with secrets held server-side. Use
-`list_capabilities` / `list_connections` to discover what it can do. Never ask Mishaal for a
-raw API key; the gateway holds them. Mutations: dry-run by default, then preview, then
-approval, then live.
+Read live client data (Google Ads, GA4, HubSpot, Salesforce, etc.) through Ascend GTM V2:
+Nango's hosted MCP at `https://mcp.nango.dev/mcp` (server `nango-management`; `proxy_request`
+calls the client's API through that client's connection). One client-owned connection per
+client, never reused across clients. Raw client data stays in code; only a digest goes to the
+model. Never ask Mishaal for a raw API key; credentials live in Nango and 1Password (vault
+"Agent Keys").
+
+The old Ascend gateway (`api_proxy`, `nango_proxy`, `list_connections`, `*_digest`,
+`propose_write`, with its dry-run, preview, approve flow) was permanently stopped 2026-12-07
+(ADR-284). Those tools no longer exist; do not look for them. Server-side mutations (deploys,
+VPS config) go through the VPS ops-executor approval gate.
 
 ## Rule 4 — Surface and repository safety
 - Check the tools and permissions available in this session; Cowork and Claude Code can both

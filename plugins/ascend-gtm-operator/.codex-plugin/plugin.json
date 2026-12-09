@@ -1,7 +1,7 @@
 {
   "name": "ascend-gtm-operator",
   "description": "Ascend GTM operator doctrine for Codex and Claude surfaces.",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "author": {
     "name": "Mishaal Murawala"
   },
